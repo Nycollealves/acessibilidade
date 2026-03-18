@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Música Calma · Amigo Ajuda</title>
+    <!-- Fontes e ícones -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #f0f9ff;
+            color: #1e3d58;
+            font-size: 1.2rem;
+        }
+
+        .container-musica {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        /* CABEÇALHO */
+        .topo-musica {
+            background: linear-gradient(135deg, #A7E0E0, #6A4E9B);
+            padding: 0.8rem 0;
+            border-bottom: 8px solid #F8B042;
+        }
+
+        .flex-between {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: #F45D4C;
+            padding: 0.3rem 2rem 0.3rem 1rem;
+            border-radius: 60px 20px 60px 20px;
+            border: 4px solid #FFE55C;
+        }
+
+        .icone-logo {
+            font-size: 3rem;
+            color: #FFE55C;
+        }
+
+        .logo-area h1 {
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 3px 3px 0 #057E8C;
+        }
+
+        .botao-voltar {
+            background-color: #F8B042;
+            color: #1e3d58;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            border: 4px solid #057E8C;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: 0.1s;
+        }
+
+        .botao-voltar:hover {
+            background-color: #FFE55C;
+            border-color: #F45D4C;
+            transform: scale(1.05);
+        }
+
+        /* ÁREA PRINCIPAL DA MÚSICA */
+        .area-musica {
+            background-color: #FFE55C;
+            border-radius: 80px 20px 80px 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 8px solid #6A4E9B;
+            box-shadow: 15px 15px 0 #057E8C;
+        }
+
+        .instrucao {
+            background-color: #A7E0E0;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 2rem;
+            font-size: 1.6rem;
+            border: 4px solid #F45D4C;
+        }
+
+        .instrucao i {
+            color: #F45D4C;
+            margin-right: 1rem;
+        }
+
+        /* PLAYER PRINCIPAL */
+        .player-principal {
+            background-color: #6A4E9B;
+            padding: 2.5rem;
+            border-radius: 80px 20px 80px 20px;
+            border: 6px solid #F8B042;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .capa-musica {
+            background: linear-gradient(145deg, #F45D4C, #F8B042);
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid #FFE55C;
+            box-shadow: 0 0 0 5px #057E8C;
+            animation: pulsar 3s infinite;
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .capa-musica i {
+            font-size: 5rem;
+            color: white;
+            filter: drop-shadow(5px 5px 0 #1e3d58);
+        }
+
+        #nomeMusicaAtual {
+            font-size: 2.5rem;
+            color: white;
+            background-color: #057E8C;
+            padding: 1rem 3rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 2rem;
+            border: 5px solid #FFE55C;
+        }
+
+        .controles-principais {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .botao-controle {
+            background-color: #F8B042;
+            color: #1e3d58;
+            border: none;
+            font-size: 2.5rem;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            font-weight: 700;
+            border: 5px solid #057E8C;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            transition: 0.1s;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .botao-controle:hover {
+            background-color: #F45D4C;
+            border-color: #FFE55C;
+            color: white;
+            transform: scale(1.03);
+        }
+
+        .botao-controle.ativo {
+            background-color: #057E8C;
+            color: white;
+            border-color: #FFE55C;
+        }
+
+        /* CONTROLE DE VOLUME */
+        .controle-volume {
+            background-color: #A7E0E0;
+            padding: 1.5rem;
+            border-radius: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            border: 5px solid #F45D4C;
+            margin-top: 2rem;
+        }
+
+        .controle-volume label {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        input[type=range] {
+            width: 300px;
+            height: 20px;
+            background: #F8B042;
+            border-radius: 30px;
+            border: 3px solid #1e3d58;
+        }
+
+        #volumeValor {
+            background-color: #F45D4C;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 40px;
+            font-size: 1.8rem;
+            font-weight: 700;
+            border: 3px solid #FFE55C;
+        }
+
+        /* LISTA DE MÚSICAS */
+        .lista-musicas {
+            background-color: #F45D4C;
+            padding: 2rem;
+            border-radius: 80px 20px 80px 20px;
+            border: 6px solid #057E8C;
+        }
+
+        .titulo-lista {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: #1e3d58;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            display: inline-block;
+        }
+
+        .musicas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .musica-card {
+            background-color: #A7E0E0;
+            padding: 1.5rem;
+            border-radius: 60px 20px 60px 20px;
+            border: 5px solid #F8B042;
+            cursor: pointer;
+            transition: 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .musica-card:hover {
+            transform: scale(1.02);
+            background-color: #FFE55C;
+            border-color: #6A4E9B;
+        }
+
+        .musica-card.tocando {
+            background-color: #057E8C;
+            border-color: #FFE55C;
+        }
+
+        .musica-card.tocando .info-musica h3,
+        .musica-card.tocando .info-musica p {
+            color: white;
+        }
+
+        .icone-musica {
+            font-size: 3rem;
+            color: #F45D4C;
+            background-color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #6A4E9B;
+        }
+
+        .info-musica h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-musica p {
+            font-size: 1.2rem;
+            color: #1e3d58;
+        }
+
+        /* DICA */
+        .dica {
+            background-color: #057E8C;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 60px;
+            text-align: center;
+            font-size: 1.4rem;
+            margin-top: 2rem;
+            border: 4px solid #FFE55C;
+        }
+
+        .dica i {
+            margin: 0 0.5rem;
+        }
+
+        /* RODAPÉ */
+        .rodape-musica {
+            background: #1e3d58;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 1.6rem;
+            border-top: 12px solid #F8B042;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="topo-musica">
+        <div class="container-musica flex-between">
+            <div class="logo-area">
+                <i class="fas fa-headphones icone-logo"></i>
+                <h1>Música Calma</h1>
+            </div>
+            <a href="index.html" class="botao-voltar"><i class="fas fa-arrow-left"></i> Voltar</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="container-musica">
+            <!-- ÁREA PRINCIPAL -->
+            <div class="area-musica">
+                <div class="instrucao">
+                    <i class="fas fa-music"></i> Escolha uma música calma para relaxar
+                </div>
+
+                <!-- PLAYER PRINCIPAL -->
+                <div class="player-principal">
+                    <div class="capa-musica">
+                        <i class="fas fa-headphones" id="iconeTocando"></i>
+                    </div>
+                    
+                    <div id="nomeMusicaAtual">Nenhuma música tocando</div>
+
+                    <div class="controles-principais">
+                        <button class="botao-controle" id="playPauseBtn">
+                            <i class="fas fa-play"></i> Tocar
+                        </button>
+                        <button class="botao-controle" id="pararBtn">
+                            <i class="fas fa-stop"></i> Parar
+                        </button>
+                    </div>
+
+                    <!-- CONTROLE DE VOLUME -->
+                    <div class="controle-volume">
+                        <label><i class="fas fa-volume-up"></i> Volume:</label>
+                        <input type="range" id="volumeControle" min="0" max="100" value="50">
+                        <span id="volumeValor">50%</span>
+                    </div>
+                </div>
+
+                <!-- LISTA DE MÚSICAS -->
+                <div class="lista-musicas">
+                    <div class="titulo-lista">
+                        <i class="fas fa-list"></i> Escolha sua música
+                    </div>
+                    
+                    <div class="musicas-grid" id="listaMusicas">
+                        <!-- Músicas serão inseridas via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- DICA -->
+                <div class="dica">
+                    <i class="fas fa-lightbulb"></i> Dica: música calma ajuda a relaxar e se concentrar. Feche os olhos e respire fundo.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="rodape-musica">
+        <p><i class="fas fa-heart" style="color:#F45D4C;"></i> Sons suaves para você se sentir bem</p>
+    </footer>
+
+    <script>
+        // LISTA DE MÚSICAS (usando áudios gratuitos da internet - sons da natureza)
+        const musicas = [
+            {
+                id: 1,
+                nome: "Ondas do Mar",
+                artista: "Sons da Natureza",
+                duracao: "3:45",
+                icone: "fa-water",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" // música instrumental livre
+            },
+            {
+                id: 2,
+                nome: "Chuva Suave",
+                artista: "Relaxamento",
+                duracao: "4:20",
+                icone: "fa-cloud-rain",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+            },
+            {
+                id: 3,
+                nome: "Floresta Tranquila",
+                artista: "Natureza Viva",
+                duracao: "5:10",
+                icone: "fa-tree",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+            },
+            {
+                id: 4,
+                nome: "Piano Relaxante",
+                artista: "Música Clássica",
+                duracao: "4:55",
+                icone: "fa-piano",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+            },
+            {
+                id: 5,
+                nome: "Vento Suave",
+                artista: "Sons Calmos",
+                duracao: "3:30",
+                icone: "fa-wind",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+            },
+            {
+                id: 6,
+                nome: "Meditação",
+                artista: "Música Zen",
+                duracao: "6:15",
+                icone: "fa-om",
+                url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3"
+            }
+        ];
+
+        // Elementos DOM
+        const audioPlayer = new Audio();
+        audioPlayer.volume = 0.5; // volume inicial 50%
+
+        const playPauseBtn = document.getElementById('playPauseBtn');
+        const pararBtn = document.getElementById('pararBtn');
+        const nomeMusicaAtual = document.getElementById('nomeMusicaAtual');
+        const iconeTocando = document.getElementById('iconeTocando');
+        const volumeControle = document.getElementById('volumeControle');
+        const volumeValor = document.getElementById('volumeValor');
+        const listaMusicasDiv = document.getElementById('listaMusicas');
+
+        let musicaAtual = null;
+        let tocando = false;
+
+        // Renderizar lista de músicas
+        function renderizarMusicas() {
+            listaMusicasDiv.innerHTML = '';
+            
+            musicas.forEach(musica => {
+                const card = document.createElement('div');
+                card.className = 'musica-card';
+                card.dataset.id = musica.id;
+                
+                card.innerHTML = `
+                    <div class="icone-musica">
+                        <i class="fas ${musica.icone}"></i>
+                    </div>
+                    <div class="info-musica">
+                        <h3>${musica.nome}</h3>
+                        <p>${musica.artista} · ${musica.duracao}</p>
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => tocarMusica(musica));
+                listaMusicasDiv.appendChild(card);
+            });
+        }
+
+        // Tocar música
+        function tocarMusica(musica) {
+            // Parar música atual se estiver tocando
+            if (tocando) {
+                audioPlayer.pause();
+            }
+            
+            // Carregar nova música
+            audioPlayer.src = musica.url;
+            audioPlayer.play();
+            
+            musicaAtual = musica;
+            tocando = true;
+            
+            // Atualizar interface
+            atualizarInterface();
+            
+            // Destacar card tocando
+            document.querySelectorAll('.musica-card').forEach(card => {
+                card.classList.remove('tocando');
+                if (card.dataset.id == musica.id) {
+                    card.classList.add('tocando');
+                }
+            });
+        }
+
+        // Atualizar interface
+        function atualizarInterface() {
+            if (musicaAtual && tocando) {
+                nomeMusicaAtual.textContent = `${musicaAtual.nome} · ${musicaAtual.artista}`;
+                playPauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pausar';
+                playPauseBtn.classList.add('ativo');
+                
+                // Animação no ícone
+                iconeTocando.style.animation = 'pulsar 2s infinite';
+            } else if (musicaAtual && !tocando) {
+                nomeMusicaAtual.textContent = `${musicaAtual.nome} (pausado)`;
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i> Tocar';
+                playPauseBtn.classList.remove('ativo');
+                iconeTocando.style.animation = 'none';
+            } else {
+                nomeMusicaAtual.textContent = 'Nenhuma música tocando';
+                playPauseBtn.innerHTML = '<i class="fas fa-play"></i> Tocar';
+                playPauseBtn.classList.remove('ativo');
+                iconeTocando.style.animation = 'none';
+            }
+        }
+
+        // Evento play/pause
+        playPauseBtn.addEventListener('click', () => {
+            if (!musicaAtual) {
+                // Se não tem música, toca a primeira
+                tocarMusica(musicas[0]);
+                return;
+            }
+            
+            if (tocando) {
+                audioPlayer.pause();
+                tocando = false;
+            } else {
+                audioPlayer.play();
+                tocando = true;
+            }
+            
+            atualizarInterface();
+        });
+
+        // Evento parar
+        pararBtn.addEventListener('click', () => {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0;
+            tocando = false;
+            atualizarInterface();
+            
+            // Remover destaque dos cards
+            document.querySelectorAll('.musica-card').forEach(card => {
+                card.classList.remove('tocando');
+            });
+        });
+
+        // Controle de volume
+        volumeControle.addEventListener('input', (e) => {
+            const volume = e.target.value / 100;
+            audioPlayer.volume = volume;
+            volumeValor.textContent = e.target.value + '%';
+        });
+
+        // Quando a música acabar
+        audioPlayer.addEventListener('ended', () => {
+            tocando = false;
+            atualizarInterface();
+            
+            // Remover destaque dos cards
+            document.querySelectorAll('.musica-card').forEach(card => {
+                card.classList.remove('tocando');
+            });
+        });
+
+        // Inicializar
+        renderizarMusicas();
+        
+        // Cor preta ativa no início (simulando, mas vamos ajustar)
+        // Não precisamos mais da cor preta ativa, então removemos
+        
+        // Para garantir que o primeiro card não fique destacado
+    </script>
+</body>
+</html>
